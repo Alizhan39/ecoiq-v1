@@ -4,6 +4,10 @@ Documentation index for the EcoIQ repository.
 
 ---
 
+## Product references
+
+- [Which AI startups will survive and grow? (Russian)](product/ai-startup-criteria/README.md) — five criteria from the slide, with the wording used in the video.
+
 ## Tazkiyah 114 — The Surah Map
 
 A Qur'an-inspired reflection and action platform: **114 Surahs → 114 life pathways.** It helps
