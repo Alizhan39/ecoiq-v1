@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable
 
 import numpy as np
 import networkx as nx
@@ -87,6 +86,10 @@ def industrial_allocation(cost, constraints, limits):
     model.objective = pyo.Objective(expr=sum(float(c[j])*model.x[j] for j in range(len(c))))
     model.constraints = pyo.ConstraintList()
     for i in range(len(b)):
+        if not np.any(a[i]):
+            if b[i] < 0:
+                return {"status": "NO_VERIFIED_SOLUTION", "solution": None}
+            continue
         model.constraints.add(sum(float(a[i,j])*model.x[j] for j in range(len(c))) <= float(b[i]))
     solver = pyo.SolverFactory("appsi_highs")
     if not solver.available(exception_flag=False):
@@ -209,3 +212,26 @@ def tabular_q_learning(transitions, rewards, *, seed: int, episodes=500, horizon
         raise ValueError("Non-finite policy")
     return {"q_values":q.tolist(),"policy":np.argmax(q,axis=1).tolist(),"seed":seed,
             "status":"EXPERIMENTAL_SIMULATION_ONLY","implementation_authorized":False}
+
+
+def run_research(context: ResearchContext, method: str, inputs: dict):
+    """Trusted internal entry point; never expose arbitrary inputs as an HTTP API."""
+    context.validate()
+    methods = {
+        "numpy": weighted_total, "scipy": linear_allocation,
+        "pyomo": industrial_allocation, "ortools": transport_assignment,
+        "monte_carlo": monte_carlo, "system_dynamics": stock_flow,
+        "adjusted_association": adjusted_association, "pareto": pareto_front,
+        "q_learning": tabular_q_learning,
+    }
+    if method == "networkx":
+        if inputs:
+            raise ValueError("Network uses the case graph only")
+        graph = flow_network(context.case.flow_graph)
+        result = {"nodes": graph.number_of_nodes(), "edges": graph.number_of_edges(),
+                  "graph": context.case.flow_graph.to_dict()}
+    elif method in methods:
+        result = methods[method](**inputs)
+    else:
+        raise ValueError("Unknown scientific method")
+    return context.report(method, result)
