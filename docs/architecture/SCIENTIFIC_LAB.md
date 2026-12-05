@@ -14,8 +14,8 @@ The Pareto function filters supplied candidates; it does not generate an exhaust
 
 ## Integration
 
-Use existing EcoIQOSCase and ResearchContext. Call context.validate() BEFORE running
-a policy scenario and context.report(method, result) afterwards. Numerical functions
+Use existing EcoIQOSCase and ResearchContext. Call run_research(context, method, inputs)
+to enforce the kernel gate before computing and to return a labelled research report. Numerical functions
 are low-level research utilities, not permission boundaries. Do not expose them as
 untrusted HTTP endpoints. The kernel rejects insufficient evidence, hard Mizan
 breaches and unresolved conflicts. ResearchContext records references and assumptions;
