@@ -55,25 +55,18 @@ class ScientificLabTests(unittest.TestCase):
     def test_kernel_gate(self):
         graph=UniversalFlowGraph((),())
         dims=[BalanceDimension("economic",IMBALANCED)]
-        # Discover a valid domain from the existing registry rather than invent one.
-        from ecoiq_os.domains import get_domain
-        domain=None
-        for key in ("government","government_public_systems","government_public","manufacturing","energy","water","agriculture","oil_gas"):
-            try:
-                get_domain(key)
-                domain=key
-                break
-            except ValueError:
-                continue
-        self.assertIsNotNone(domain)
+        domain="government"
         for constraints in ([],[MizanConstraint("safety",True,"worker","Safety breach","test")]):
             case=EcoIQOSCase("case",domain,"test",graph,assess_balance(scope_level="company",dimensions=dims,constraints=constraints),CAUSAL_SUPPORT)
             ctx=lab.ResearchContext(case,("test-source",),("synthetic fixture",))
             if constraints:
                 with self.assertRaises(ValueError):
-                    ctx.report("test",{})
+                    lab.run_research(ctx,"numpy",{"values":[2],"weights":[3]})
             else:
-                self.assertFalse(ctx.report("test",{})["implementation_authorized"])
+                report=lab.run_research(ctx,"numpy",{"values":[2],"weights":[3]})
+                self.assertFalse(report["implementation_authorized"])
+                self.assertEqual(report["result"],6)
+                self.assertEqual(lab.run_research(ctx,"networkx",{})["result"]["edges"],0)
 
     @unittest.skipUnless(importlib.util.find_spec("pyomo") and importlib.util.find_spec("highspy"),"optional solver")
     def test_pyomo(self):
