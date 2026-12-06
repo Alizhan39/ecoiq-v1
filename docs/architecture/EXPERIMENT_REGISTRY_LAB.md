@@ -16,7 +16,7 @@ research-only gate. Reports are supplied by trusted callers; their truth
 and source lineage are not independently verified by this adapter.
 
 Run on an isolated private worker with Python 3.11:
-    pip install -r requirements-mlflow-lab.txt sqlalchemy alembic
+    pip install -r requirements-mlflow-lab.txt
     python -m unittest ecoiq_os.test_experiment_registry_lab -v
 
 Use record_experiment(context, root=..., experiment=..., algorithm=...,
