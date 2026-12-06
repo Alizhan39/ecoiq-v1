@@ -1,0 +1,29 @@
+name: EcoIQ RL Twin Lab
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'mizan/**'
+      - 'islamic_knowledge/**'
+      - 'requirements*.txt'
+      - '.github/workflows/rl-twin-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-rl-twin-lab.txt
+      - run: python -c "import torch, gymnasium, stable_baselines3; assert torch.version.cuda is None"
+      - run: python -m unittest ecoiq_os.test_rl_twin_lab -v
