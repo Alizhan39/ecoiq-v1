@@ -1,0 +1,7 @@
+# Isolated CPU research worker, never installed into the Render web service.
+numpy>=1.24,<2
+scipy>=1.10,<1.16
+networkx>=3.2,<4
+gymnasium==1.0.0
+stable-baselines3==2.4.1
+# Install a compatible CPU torch wheel separately; CI uses the CPU index.
