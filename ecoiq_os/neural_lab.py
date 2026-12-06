@@ -28,13 +28,15 @@ class TrainingConfig:
 
 
 def train_regression(context: ResearchContext, *, features, targets, periods,
-                     feature_names, target_unit, config=TrainingConfig()):
+                     feature_names, target_unit, config=None):
     """Chronological train/validation/test split; single target, no imputation.
 
     Trusted caller must verify sources, observation periods, feature availability
     at prediction time and project permissions. Rows must already be time ordered.
     """
     context.validate()
+    if config is None:
+        config = TrainingConfig()
     config.validate()
     x, y = array(features, 2), array(targets, 1)
     n, d = x.shape
