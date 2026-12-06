@@ -1,0 +1,4 @@
+# Offline CPU research only; not installed by Render.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
