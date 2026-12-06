@@ -19,6 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11.16'
-      - run: pip install -r requirements-mlflow-lab.txt sqlalchemy alembic
+      - run: pip install -r requirements-mlflow-lab.txt
       - run: python -c "import mlflow"
       - run: python -m unittest ecoiq_os.test_experiment_registry_lab -v
