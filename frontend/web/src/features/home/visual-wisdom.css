@@ -1,0 +1,18 @@
+.wisdom-studio{color:#e8f5f6;background:radial-gradient(ellipse at top right,#16474b,#0b222e 55%,#081722);border:1px solid #31616a;border-radius:1.4rem;padding:clamp(1rem,4vw,2.8rem);overflow:hidden}
+.wisdom-studio .wisdom-header h2{font-size:clamp(1.8rem,4vw,3rem);color:#f4fafa;line-height:1.1;margin:.4rem 0}
+.wisdom-kicker{letter-spacing:.15em;font-size:.75rem;font-weight:700;color:#9de8d4}
+.wisdom-disclosure{font-size:.85rem;color:#b5ced4;max-width:65ch}
+.wisdom-nav,.wisdom-concepts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.wisdom-studio button{font:inherit;color:#e8f5f6;background:#142f3d;border:1px solid #567b83;border-radius:.65rem;padding:.65rem .85rem;cursor:pointer;min-height:44px}
+.wisdom-studio button[aria-pressed=true]{background:#16675e;border-color:#a3e7d3}
+.wisdom-studio button:focus-visible,.wisdom-studio input:focus-visible{outline:3px solid #b5ffe9;outline-offset:3px}
+.wisdom-panel{border-top:1px solid #46717a;padding-top:1rem}
+.wisdom-studio .wisdom-panel h3{color:#f4fafa}
+.wisdom-catalog,.wisdom-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:.75rem;list-style:none;padding:0;margin:1rem 0}
+.wisdom-catalog li,.wisdom-results div,.wisdom-concept-detail{padding:1rem;border:1px solid #42636e;background:#102a36;border-radius:.8rem}
+.wisdom-catalog span{display:block;color:#b5ced4;font-size:.78rem;margin-top:.5rem}
+.wisdom-concepts button span{display:block;font-size:1.4rem;margin-bottom:.3rem}
+.wisdom-inputs{display:grid;gap:1rem;max-width:34rem}
+.wisdom-inputs input{display:block;width:100%;accent-color:#75d8b9}
+.wisdom-results dt{font-size:.85rem;color:#c0d9dd}
+.wisdom-results dd{margin:0;font-size:1.8rem;font-weight:700;color:#e8f5f6}
