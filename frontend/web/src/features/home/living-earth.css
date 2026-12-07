@@ -20,3 +20,10 @@
 @keyframes earth-drift{from{transform:rotate(-5deg) scale(.98)}to{transform:rotate(5deg) scale(1.02)}}
 @media(max-width:640px){.home .living-earth{min-height:auto;padding-top:17rem;border-radius:16px}.living-earth__planet{width:100%;max-width:400px;top:0;right:50%;transform:translateX(50%);opacity:.75}.living-earth h1{font-size:clamp(2.6rem,12vw,4rem)}}
 @media(prefers-reduced-motion:reduce){.living-earth *{animation:none!important;transition:none!important}}
+
+/* Lightweight original micro-interactions inspired by animated UI libraries. */
+.living-earth__cta{position:relative;overflow:hidden;isolation:isolate}
+.living-earth__cta::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 25%,#fff9 50%,transparent 75%);transform:translateX(-110%);transition:transform .65s ease}
+.living-earth__cta:hover::before,.living-earth__cta:focus-visible::before{transform:translateX(110%)}
+.living-earth__motion+.living-earth__motion{margin-left:.5rem}
+@media(prefers-reduced-motion:reduce){.living-earth__cta::before{transition:none}}
