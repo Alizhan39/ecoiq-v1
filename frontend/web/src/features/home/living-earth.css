@@ -1,0 +1,22 @@
+.home .living-earth{position:relative;isolation:isolate;overflow:hidden;margin-top:0;min-height: min(780px,85svh);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.5rem,5vw,4.5rem);background:#030914;color:#f3f8ff;border-radius:24px}
+.living-earth__stars{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 45%,#123953 0%,transparent 56%),radial-gradient(circle at 15% 18%,#b5e7ff 0 1px,transparent 2px),radial-gradient(circle at 83% 12%,#b5e7ff 0 1px,transparent 2px);background-color:#030914}
+.living-earth__planet{position:absolute;z-index:-1;width:min(75%,680px);right:-6%;top:50%;transform:translateY(-50%);filter:drop-shadow(0 0 34px #2988c07a);pointer-events:none}
+.living-earth__planet svg{display:block;width:100%;height:auto;animation:earth-drift 18s ease-in-out infinite alternate}
+.living-earth__copy{max-width:38rem;position:relative;text-shadow:0 2px 24px #030914}
+.living-earth__eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:#8af4dc;font-weight:700}
+.living-earth h1{font-size:clamp(2.8rem,7vw,6rem);line-height:.99;letter-spacing:-.065em;margin:.6em 0 .35em;font-weight:750}
+.living-earth__copy>p:not(.living-earth__eyebrow){max-width:30rem;font-size:clamp(1rem,1.5vw,1.2rem);color:#d2e4f1;line-height:1.6}
+.living-earth__cta{display:inline-flex;align-items:center;gap:1.5rem;background:#c7faeb;color:#092b28;border-radius:999px;padding:.85rem 1.35rem;text-decoration:none;font-weight:700;transition:transform .2s,background .2s}
+.living-earth__cta:hover{transform:translateY(-3px);background:#fff}
+.living-earth__bottom{margin-top:clamp(2rem,5vw,4rem);width:100%;font-size:.82rem;color:#b9d0e1}
+.living-earth__bottom ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.55rem}
+.living-earth__bottom li{border:1px solid #7296ad66;background:#081522c9;border-radius:999px;padding:.4rem .8rem}
+.living-earth__bottom a{color:#bff8e9}
+.living-earth__markets p{margin-bottom:.35rem}
+.living-earth__motion{background:#081522;color:#d9ebf6;border:1px solid #7296ad;border-radius:999px;padding:.4rem .8rem;cursor:pointer;font:inherit}
+.living-earth__caption{font-size:.72rem}
+.living-earth[data-paused=true] *{animation-play-state:paused!important}
+.living-earth :focus-visible{outline:2px solid #9affdf;outline-offset:4px}
+@keyframes earth-drift{from{transform:rotate(-5deg) scale(.98)}to{transform:rotate(5deg) scale(1.02)}}
+@media(max-width:640px){.home .living-earth{min-height:auto;padding-top:17rem;border-radius:16px}.living-earth__planet{width:100%;max-width:400px;top:0;right:50%;transform:translateX(50%);opacity:.75}.living-earth h1{font-size:clamp(2.6rem,12vw,4rem)}}
+@media(prefers-reduced-motion:reduce){.living-earth *{animation:none!important;transition:none!important}}
