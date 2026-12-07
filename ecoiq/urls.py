@@ -10,6 +10,7 @@ from companies.sitemaps import CompanySitemap, StaticSitemap
 from core import health as health_views
 from companies.throttle import rate_limit
 from core import spa
+from core.recaptcha import CaptchaLoginView
 from leads import views as leads_views
 
 _sitemaps = {
@@ -41,7 +42,7 @@ urlpatterns = [
     # is made by someone who is not signed in as anybody yet.
     path('login/',  rate_limit('auth_login_web', anon_per_min='LOGIN_RATE_PER_MIN',
                                auth_per_min='LOGIN_RATE_PER_MIN', staff_exempt=False)(
-        auth_views.LoginView.as_view(template_name='registration/login.html')),  name='login'),
+        CaptchaLoginView.as_view(template_name='registration/login.html')),  name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='/'),                           name='logout'),
 
     # Existing Django apps (unchanged)
