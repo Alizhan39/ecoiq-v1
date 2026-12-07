@@ -1659,3 +1659,9 @@ SENTRY_ACTIVE = _init_sentry(
     # and a log line agree on which build produced them.
     release=RELEASE_VERSION,
 )
+
+# Optional Google reCAPTCHA v2 for server-rendered authentication.
+RECAPTCHA_WEB_AUTH_ENABLED = os.environ.get('RECAPTCHA_WEB_AUTH_ENABLED', 'false').lower() == 'true'
+RECAPTCHA_SITE_KEY = os.environ.get('RECAPTCHA_SITE_KEY', '')
+RECAPTCHA_SECRET_KEY = os.environ.get('RECAPTCHA_SECRET_KEY', '')
+RECAPTCHA_ALLOWED_HOSTNAMES = tuple(h.strip().lower() for h in os.environ.get('RECAPTCHA_ALLOWED_HOSTNAMES', 'ecoiq.uk,www.ecoiq.uk').split(',') if h.strip())
