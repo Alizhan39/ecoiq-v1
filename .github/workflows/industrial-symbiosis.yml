@@ -1,0 +1,22 @@
+name: EcoIQ Industrial Symbiosis
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'islamic_knowledge/**'
+      - 'mizan/**'
+      - '.github/workflows/industrial-symbiosis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  symbiosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install numpy scipy
+      - run: python -m unittest ecoiq_os.test_industrial_symbiosis -v
