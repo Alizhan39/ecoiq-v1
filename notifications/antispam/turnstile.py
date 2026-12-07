@@ -68,7 +68,7 @@ def verify(token: str | None, *, remote_ip: str | None = None,
             return TurnstileResult(False, 'not_configured')
         return TurnstileResult(True, 'skipped_unconfigured')
 
-    if not token:
+    if not isinstance(token, str) or not token or len(token) > 2048:
         return TurnstileResult(False, 'missing')
 
     marker = _token_marker(token)
@@ -87,7 +87,10 @@ def verify(token: str | None, *, remote_ip: str | None = None,
         response = requests.post(
             SITEVERIFY_URL, data=data,
             timeout=getattr(settings, 'TURNSTILE_TIMEOUT_SECONDS', DEFAULT_TIMEOUT),
+            allow_redirects=False,
         )
+        if response.status_code != 200:
+            return TurnstileResult(False, 'unavailable')
         payload = response.json()
     except Exception as exc:
         # Network trouble, DNS, timeout, malformed body. Fail closed in
@@ -95,15 +98,19 @@ def verify(token: str | None, *, remote_ip: str | None = None,
         logger.warning('turnstile_verify_unavailable', extra={'error': type(exc).__name__})
         return TurnstileResult(False, 'unavailable', type(exc).__name__)
 
-    if not payload.get('success'):
+    if not isinstance(payload, dict):
+        return TurnstileResult(False, 'invalid')
+    if payload.get('success') is not True:
         codes = payload.get('error-codes') or []
+        if not isinstance(codes, list):
+            codes = []
         logger.info('turnstile_validation_failed', extra={'codes': codes[:4]})
         return TurnstileResult(False, 'invalid', ','.join(str(c) for c in codes[:4]))
 
-    if expected_action and payload.get('action') and payload['action'] != expected_action:
+    if expected_action and payload.get('action') != expected_action:
         return TurnstileResult(False, 'action_mismatch')
 
-    if expected_hostname and payload.get('hostname') and payload['hostname'] != expected_hostname:
+    if expected_hostname and payload.get('hostname') != expected_hostname:
         return TurnstileResult(False, 'hostname_mismatch')
 
     # Consume the token so a replay cannot pass, even before Cloudflare's own
