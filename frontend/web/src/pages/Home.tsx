@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { getPlatformStats } from '@/api/platform';
 import { useApi } from '@/hooks/useApi';
@@ -20,6 +21,8 @@ import { Verticals } from '@/features/home/Verticals';
  * assessments" is accurate and tells a visitor nothing useful, and a proof
  * section that proves nothing is worse than no proof section.
  */
+const VisualWisdomStudio = lazy(() => import('@/features/home/VisualWisdomStudio').then(module => ({ default: module.VisualWisdomStudio })));
+
 export default function Home() {
   const state = useApi(getPlatformStats, []);
 
@@ -39,6 +42,10 @@ export default function Home() {
       <LivingEarth />
 
       <Capabilities />
+
+      <Suspense fallback={<Loading label="Loading research studio" />}>
+        <VisualWisdomStudio />
+      </Suspense>
 
       <section aria-labelledby="trust">
         <h2 id="trust">What sits behind an answer</h2>
