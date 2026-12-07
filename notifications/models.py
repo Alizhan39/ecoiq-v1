@@ -131,7 +131,8 @@ class AdminNotification(models.Model):
 
     @classmethod
     def unread_count(cls):
-        return cls.objects.filter(status='unread').count()
+        return cls.objects.filter(status='unread').exclude(
+            spam_status__in=('review', 'rejected', 'archived')).count()
 
 
 def create_notification(title, *, source_type='other', message='', instance=None,
