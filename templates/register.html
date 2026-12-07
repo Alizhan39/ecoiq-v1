@@ -73,6 +73,10 @@
         <label for="id_password2">Confirm password</label>
         <input type="password" id="id_password2" name="password2" placeholder="Repeat password" autocomplete="new-password" required>
       </div>
+      {% if recaptcha_site_key %}
+      <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+      <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}" data-theme="dark" data-size="compact" style="margin-bottom:1rem"></div>
+      {% endif %}
       <button type="submit" class="auth-btn">Create account →</button>
     </form>
 
