@@ -1,0 +1,21 @@
+name: EcoIQ Planetary Cycles
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'islamic_knowledge/**'
+      - 'mizan/**'
+      - '.github/workflows/planetary-cycles.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cycles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: python -m unittest ecoiq_os.test_planetary_cycles -v
