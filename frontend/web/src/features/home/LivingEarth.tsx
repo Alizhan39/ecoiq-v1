@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './living-earth.css';
+import { useEarthMotion } from './useEarthMotion';
 
 type GlobeCountry = { slug: string; name: string; published: boolean };
 const THEMES = ['Energy', 'Water', 'Industry', 'Capital', 'Environment', 'Human outcomes'];
@@ -8,6 +9,9 @@ const THEMES = ['Energy', 'Water', 'Industry', 'Capital', 'Environment', 'Human 
 export function LivingEarth() {
   const [countries, setCountries] = useState<GlobeCountry[] | null>(null);
   const [paused, setPaused] = useState(false);
+  const [smooth, setSmooth] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  useEarthMotion(root, paused, smooth);
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/globe/layers/', { signal: controller.signal })
@@ -26,7 +30,7 @@ export function LivingEarth() {
   }, []);
 
   return (
-    <section className="living-earth" aria-labelledby="earth-title" data-paused={paused}>
+    <section ref={root} className="living-earth" aria-labelledby="earth-title" data-paused={paused}>
       <div className="living-earth__stars" aria-hidden="true" />
       <div className="living-earth__planet" aria-hidden="true">
         <svg viewBox="0 0 600 600" focusable="false">
@@ -79,6 +83,7 @@ export function LivingEarth() {
             <a href={'/countries/' + encodeURIComponent(country.slug) + '/'}>{country.name}</a> : country.name}</li>)}</ul>
         </div>}
         <button type="button" className="living-earth__motion" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Resume motion' : 'Pause motion'}</button>
+        <button type="button" className="living-earth__motion" aria-pressed={smooth} onClick={() => setSmooth(value => !value)}>{smooth ? 'Disable smooth scrolling' : 'Enable smooth scrolling'}</button>
         <p className="living-earth__caption">Illustrative Earth motif — not an asset map.</p>
       </div>
     </section>
