@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "reporting_year": 2025,
+  "source_url": "https://www.sk.kz/en/asset-portfolio.html",
+  "source_title": "Samruk-Kazyna Annual Report 2025 — Asset Portfolio",
+  "retrieved_on": "2026-12-07",
+  "complete_portfolio": false,
+  "independently_audited_by_ecoiq": false,
+  "ownership_basis": "reported shareholding in annual report, not current live ownership or proof of direct legal title",
+  "rows": [
+    {
+      "id": "kazmunaygas",
+      "name": "KazMunayGas",
+      "ownership_pct": 67.42,
+      "headcount": 48714,
+      "sector": "oil_gas"
+    },
+    {
+      "id": "ktz",
+      "name": "Kazakhstan Temir Zholy",
+      "ownership_pct": 100,
+      "headcount": 118506,
+      "sector": "transport"
+    },
+    {
+      "id": "kazatomprom",
+      "name": "Kazatomprom",
+      "ownership_pct": 62.99,
+      "headcount": 16945,
+      "sector": "mining"
+    },
+    {
+      "id": "samruk-energy",
+      "name": "Samruk-Energy",
+      "ownership_pct": 100,
+      "headcount": 12740,
+      "sector": "energy"
+    },
+    {
+      "id": "qazaqgaz",
+      "name": "QazaqGaz",
+      "ownership_pct": 100,
+      "headcount": 13520,
+      "sector": "gas"
+    },
+    {
+      "id": "kazakhtelecom",
+      "name": "Kazakhtelecom",
+      "ownership_pct": 80.85,
+      "headcount": 20349,
+      "sector": "telecom"
+    },
+    {
+      "id": "kegoc",
+      "name": "KEGOC",
+      "ownership_pct": 85,
+      "headcount": 4472,
+      "sector": "grid"
+    },
+    {
+      "id": "qazpost",
+      "name": "QazPost",
+      "ownership_pct": 100,
+      "headcount": 16548,
+      "sector": "postal"
+    },
+    {
+      "id": "tau-ken-samruk",
+      "name": "Tau-Ken Samruk",
+      "ownership_pct": 100,
+      "headcount": 511,
+      "sector": "mining"
+    },
+    {
+      "id": "sk-ondeu",
+      "name": "Samruk-Kazyna Ondeu",
+      "ownership_pct": 100,
+      "headcount": 655,
+      "sector": "chemical"
+    }
+  ]
+}
