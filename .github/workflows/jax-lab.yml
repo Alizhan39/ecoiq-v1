@@ -1,0 +1,30 @@
+name: EcoIQ JAX Lab
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'mizan/**'
+      - 'islamic_knowledge/**'
+      - 'requirements*.txt'
+      - '.github/workflows/jax-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  jax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      JAX_ENABLE_X64: 'true'
+      JAX_PLATFORMS: cpu
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install -r requirements-jax-lab.txt
+      - run: python -c "import jax; assert jax.default_backend() == 'cpu'"
+      - run: python -m unittest ecoiq_os.test_jax_lab -v

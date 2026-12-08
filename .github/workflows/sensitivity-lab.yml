@@ -1,0 +1,27 @@
+name: EcoIQ SALib Lab
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'mizan/**'
+      - 'islamic_knowledge/**'
+      - 'requirements*.txt'
+      - '.github/workflows/sensitivity-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install -r requirements-sensitivity-lab.txt
+      - run: python -c "import SALib"
+      - run: python -m unittest ecoiq_os.test_sensitivity_lab -v
