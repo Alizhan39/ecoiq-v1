@@ -403,3 +403,18 @@ class ProcessKPIMeasurementReviewEvent(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-pk"]
+
+
+class ProcessKPICalculationSnapshot(models.Model):
+    """Private historical candidate calculation; append-only through service."""
+    analysis = models.ForeignKey(ProcessAnalysisRun, on_delete=models.PROTECT,
+                                 related_name="kpi_calculation_snapshots")
+    actor = models.ForeignKey(User, on_delete=models.PROTECT)
+    supersedes = models.OneToOneField("self", null=True, blank=True,
+                                     on_delete=models.PROTECT, related_name="correction")
+    payload = models.JSONField()
+    payload_sha256 = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
