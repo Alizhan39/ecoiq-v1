@@ -5,7 +5,7 @@ const BOUNDARIES = ['Climate change', 'Biosphere integrity', 'Land-system change
 const CAPITALS = ['Financial', 'Natural', 'Human', 'Intellectual', 'Social', 'Cultural', 'Infrastructure', 'Institutional', 'Technological', 'Biological', 'Agricultural', 'Water', 'Energy', 'Digital', 'Strategic'];
 const GIS = ['Settlements', 'Population', 'Rivers', 'Lakes', 'Reservoirs', 'Groundwater', 'Agricultural land', 'Pastures', 'Forests', 'Mountains', 'Deserts', 'Industrial facilities', 'Oil and gas fields', 'Mineral deposits', 'Power plants', 'Electricity grid', 'Pipelines', 'Railways', 'Roads', 'Protected areas', 'Wildlife corridors', 'Pollution sources', 'Water infrastructure', 'Renewable energy'];
 const SCIENCE = ['Optimization', 'PyTorch', 'JAX', 'Causal inference', 'Pareto optimization', 'Process simulation', 'Sensitivity analysis', 'Reinforcement learning', 'Distributed computing', 'Experiment registry'];
-const THEMES = [{ name: 'Mizan', arabic: 'ميزان', description: 'Balance and measure', locator: '55:7–9' }, { name: 'Amanah', arabic: 'أمانة', description: 'Responsibility and trust', locator: '4:58' }, { name: 'Islah', arabic: 'إصلاح', description: 'Reform and improvement', locator: '11:88' }, { name: 'Adl', arabic: 'عدل', description: 'Justice', locator: '16:90' }];
+const THEMES = [{ name: 'Mizan', arabic: 'ميزان', description: 'Balance and measure', locator: '55:7–9' }, { name: 'Amanah', arabic: 'أمانة', description: 'Responsibility and trust', locator: '4:58' }, { name: 'Islah', arabic: 'إصلاح', description: 'Reform and improvement', locator: '11:88' }, { name: 'Adl', arabic: 'عدل', description: 'Justice', locator: '16:90' }] as const;
 const TABS = ['Planetary boundaries', 'Kazakhstan twin', 'Visual wisdom', 'National capital', 'Scientific labs', 'Scenario studio'] as const;
 type Tab = typeof TABS[number];
 
@@ -21,7 +21,7 @@ function Catalog({ items, label }: { items: string[]; label: string }) {
 
 export function VisualWisdomStudio() {
   const [tab, setTab] = useState<Tab>(TABS[0]);
-  const [theme, setTheme] = useState(THEMES[0]);
+  const [theme, setTheme] = useState<(typeof THEMES)[number]>(THEMES[0]);
   const [available, setAvailable] = useState(100);
   const [reserve, setReserve] = useState(30);
   const [demand, setDemand] = useState(90);
