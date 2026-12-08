@@ -1,0 +1,24 @@
+name: EcoIQ MLflow Lab
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'mizan/**'
+      - 'islamic_knowledge/**'
+      - 'requirements*.txt'
+      - '.github/workflows/mlflow-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install -r requirements-mlflow-lab.txt
+      - run: python -c "import mlflow"
+      - run: python -m unittest ecoiq_os.test_experiment_registry_lab -v

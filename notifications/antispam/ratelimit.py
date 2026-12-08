@@ -21,7 +21,7 @@ DEFAULTS = {
     'ip': (5, HOUR),          # 5 submissions per IP per hour
     'email': (3, DAY),        # 3 per normalised email per day
     'message': (2, DAY),      # 2 identical messages per day
-    'global': (200, HOUR),    # emergency ceiling for anonymous submissions
+    'global': (30, HOUR),    # emergency ceiling for anonymous submissions
 }
 
 
@@ -52,7 +52,8 @@ def _hit(key: str, limit: int, window: int) -> tuple[bool, int]:
         return count > limit, count
     except Exception as exc:  # cache backend trouble must not break the form
         logger.warning('antispam_ratelimit_unavailable', extra={'error': type(exc).__name__})
-        return False, 0
+        from django.conf import settings
+        return bool(getattr(settings, 'IS_PRODUCTION', False)), 0
 
 
 def check(*, ip: str = '', email: str = '', message: str = '', form: str = '') -> list[str]:

@@ -1,0 +1,20 @@
+name: EcoIQ Environmental Biodiversity
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - '.github/workflows/environment-biodiversity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  environment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install networkx
+      - run: python -m unittest ecoiq_os.test_environmental_biodiversity -v

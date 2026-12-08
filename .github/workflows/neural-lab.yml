@@ -1,0 +1,28 @@
+name: EcoIQ Neural Lab
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/**'
+      - 'mizan/**'
+      - 'islamic_knowledge/**'
+      - 'requirements*.txt'
+      - '.github/workflows/neural-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  neural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: pip install -r requirements-neural-lab.txt
+      - run: python -c "import torch; assert torch.version.cuda is None"
+      - run: python -m unittest ecoiq_os.test_neural_lab -v

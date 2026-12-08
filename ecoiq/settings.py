@@ -673,7 +673,7 @@ ANTISPAM_LIMITS = {
     'ip':      (int(os.environ.get('ANTISPAM_IP_LIMIT', '5')), 60 * 60),
     'email':   (int(os.environ.get('ANTISPAM_EMAIL_LIMIT', '3')), 60 * 60 * 24),
     'message': (int(os.environ.get('ANTISPAM_MESSAGE_LIMIT', '2')), 60 * 60 * 24),
-    'global':  (int(os.environ.get('ANTISPAM_GLOBAL_LIMIT', '200')), 60 * 60),
+    'global':  (int(os.environ.get('ANTISPAM_GLOBAL_LIMIT', '30')), 60 * 60),
 }
 
 # Volume alert thresholds (notifications/antispam/monitoring.py).
