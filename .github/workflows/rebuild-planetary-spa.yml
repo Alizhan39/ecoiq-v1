@@ -1,0 +1,58 @@
+name: Rebuild planetary SPA
+on:
+  push:
+    branches:
+      - feat/mizan360-visual-wisdom
+    paths:
+      - '.github/workflows/rebuild-planetary-spa.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rebuild-planetary-spa
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/feat/mizan360-visual-wisdom'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/mizan360-visual-wisdom
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Resolve pinned dependencies
+        working-directory: frontend/web
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          npm ci
+      - name: Verify frontend
+        working-directory: frontend/web
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+          npm audit --omit=dev --audit-level=high
+      - name: Stage only reproducible frontend outputs
+        run: |
+          git add -- frontend/web/package-lock.json
+          git add -A -- static/spa
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "build: synchronize GSAP and Lenis lockfile and production SPA"
+          git push origin HEAD:refs/heads/feat/mizan360-visual-wisdom
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: planetary-spa-generated
+          path: |
+            frontend/web/package-lock.json
+            static/spa/
+          retention-days: 7
+          if-no-files-found: error
