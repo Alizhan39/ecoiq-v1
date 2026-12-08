@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 
@@ -27,8 +27,10 @@ describe('positioning', () => {
   it('leads with current capability, not future capability', async () => {
     renderHome();
 
-    expect(screen.getByRole('heading', { level: 1 }).textContent)
-      .toMatch(/evidence you can inspect/i);
+    const hero = screen.getByRole('region', { name: /one planet.*better decisions/i });
+    expect(within(hero).getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(within(hero).getByText(/evidence you can inspect/i)).toBeInTheDocument();
+    expect(within(hero).getByRole('link', { name: /Explore Intelligence/i })).toHaveAttribute('href', '/intelligence');
   });
 
   it('separates what it does today from where it is going', async () => {
@@ -132,7 +134,8 @@ describe('system verticals', () => {
 
     for (const name of ['Energy', 'Transport & Aviation', 'Cities & Buildings',
                         'Nature & Resources']) {
-      expect(screen.getByText(new RegExp(name.replace('&', '&')))).toBeInTheDocument();
+      const verticals = screen.getByRole('region', { name: /systems EcoIQ is being built for/i });
+      expect(within(verticals).getByRole('heading', { level: 3, name: new RegExp(name) })).toBeInTheDocument();
     }
   });
 
