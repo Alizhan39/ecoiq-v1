@@ -5,6 +5,8 @@ on:
       - feat/mizan360-visual-wisdom
     paths:
       - '.github/workflows/rebuild-planetary-spa.yml'
+      - 'frontend/web/src/**'
+      - 'frontend/web/package.json'
   workflow_dispatch:
 permissions:
   contents: write
