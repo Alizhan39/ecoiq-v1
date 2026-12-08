@@ -1,0 +1,41 @@
+name: EcoIQ Automated Ingestion
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/automated_ingestion.py'
+      - 'ecoiq_os/test_automated_ingestion.py'
+      - '.github/workflows/automated-ingestion.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: python -m unittest ecoiq_os.test_automated_ingestion -v
+  collect:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: python -m ecoiq_os.automated_ingestion --output staging > ingestion-receipts.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wdi-staging
+          path: |
+            staging/
+            ingestion-receipts.json
+          retention-days: 30
+          if-no-files-found: error
