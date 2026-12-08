@@ -490,7 +490,14 @@ def register(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
 
+    from core.recaptcha import public_key, verify
+
     error = None
+    if request.method == 'POST' and not verify(request.POST.get('g-recaptcha-response')):
+        return render(request, 'register.html', {
+            'error': 'Please complete the security check and try again.',
+            'recaptcha_site_key': public_key(),
+        }, status=400)
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():
@@ -504,7 +511,7 @@ def register(request):
                 for field_errors in form.errors.values()
                 for e in field_errors
             )
-    return render(request, 'register.html', {'error': error})
+    return render(request, 'register.html', {'error': error, 'recaptcha_site_key': public_key()})
 
 
 # ── API docs page ────────────────────────────────────────────────────────────
