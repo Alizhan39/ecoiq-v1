@@ -384,3 +384,22 @@ class ProcessKPIMeasurementClaim(models.Model):
                 name='api_kpi_claim_never_auto_verif',
             ),
         ]
+
+
+class ProcessKPIMeasurementReviewEvent(models.Model):
+    """Private append-only-by-service human attestation, not proof of independence."""
+    claim = models.ForeignKey(ProcessKPIMeasurementClaim, on_delete=models.PROTECT,
+                              related_name="measurement_review_events")
+    actor = models.ForeignKey(User, on_delete=models.PROTECT)
+    outcome = models.CharField(max_length=16, choices=[("attested","Attested"),("rejected","Rejected"),("revoked","Revoked")])
+    claim_sha256 = models.CharField(max_length=64)
+    quote_sha256 = models.CharField(max_length=64, blank=True)
+    quote_start = models.PositiveIntegerField(null=True)
+    quote_end = models.PositiveIntegerField(null=True)
+    qualification_reference = models.CharField(max_length=200)
+    conflict_disclosure = models.CharField(max_length=500)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
