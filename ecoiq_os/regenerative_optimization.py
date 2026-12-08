@@ -129,8 +129,8 @@ def compare_portfolios(portfolios, *, scope, base_year, resource_unit, metric_un
     eligible = [k for k,r in reports.items() if not r["blocked_by"]]
     frontier = {}
     for h in map(str,HORIZONS):
-        def dominates(a,b):
-            x,y = reports[a]["horizons"][h], reports[b]["horizons"][h]
+        def dominates(a,b,horizon=h):
+            x,y = reports[a]["horizons"][horizon], reports[b]["horizons"][horizon]
             return all(i<=j for i,j in zip(x,y)) and any(i<j for i,j in zip(x,y))
         frontier[h] = [a for a in eligible if not any(dominates(b,a) for b in eligible if a!=b)]
     payload = {"scope":scope,"base_year":base_year,"baseline":baseline_key,
