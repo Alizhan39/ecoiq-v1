@@ -73,6 +73,7 @@ export function LivingEarth() {
         <p className="living-earth__eyebrow">Global decision intelligence</p>
         <h1 id="earth-title">One planet.<br />Better decisions.</h1>
         <p>Make better decisions with evidence you can inspect. Understand organisations, investments and projects through science, evidence and balance.</p>
+        <p>Today the platform does the part below: evidence-backed assessments. The planetary research studio is a preview, not a live national decision engine.</p>
         <Link className="living-earth__cta" to="/intelligence">Explore Intelligence <span aria-hidden="true">↗</span></Link>
       </div>
       <div className="living-earth__bottom">
