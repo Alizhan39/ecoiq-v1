@@ -63,7 +63,7 @@ class HypothesisTests(TestCase):
 
     def test_holdout_not_used_for_selection(self):
         plan = discovery_plan(self.sources,**self.args)
-        values = [200,202,206,212,220,230,240,230,222,216,212,210]
+        values = [200,202,206,212,220,230,240,238,234,228,220,210]
         sources = self.sources | {B:fixture(B,values)}
         panel = wdi_panel(sources,years=YEARS,discovery_end=2005)
         args = self.args | {"review":self.review | {"panel_sha256":panel["panel_sha256"]}}
