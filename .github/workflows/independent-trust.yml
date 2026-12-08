@@ -1,0 +1,22 @@
+name: EcoIQ Independent Trust
+on:
+  pull_request:
+    paths:
+      - 'ecoiq_os/independent_trust.py'
+      - 'ecoiq_os/test_independent_trust.py'
+      - 'ecoiq_os/scientific_preservation.py'
+      - '.github/workflows/independent-trust.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.16'
+      - run: python -m pip install 'cryptography==46.0.5'
+      - run: python -m unittest ecoiq_os.test_independent_trust ecoiq_os.test_scientific_preservation -v
