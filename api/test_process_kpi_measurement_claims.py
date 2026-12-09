@@ -167,3 +167,11 @@ class KPIMeasurementClaimTests(TestCase):
         self.assertEqual(claim.source_chunk_sha256, original_hash)
         self.assertNotEqual(claim.source_chunk_sha256, source.integrity_reference)
         self.assertEqual(claim.review_status, "REPORTED_NOT_VERIFIED")
+
+    def test_claim_listing_respects_source_visibility_changes(self):
+        source = self._source()
+        self._create(source)
+        source.visibility = "restricted_unresolved"
+        source.save(update_fields=["visibility"])
+        self.assertEqual(list(claims_for_process(
+            user=self.viewer, project=self.project, run_id=self.analysis_run.pk)), [])

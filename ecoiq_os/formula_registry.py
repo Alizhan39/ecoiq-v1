@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import ast
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation, localcontext, Context, ROUND_HALF_EVEN
 import re
 from typing import Any, Mapping
 
@@ -235,8 +235,7 @@ def calculate_formula(spec: FormulaSpec, observations: Mapping[str, Observation]
                 return left / right
         raise FormulaRejected("Unsupported compiled operation.")
 
-    with localcontext() as ctx:
-        ctx.prec = 28
+    with localcontext(Context(prec=28, rounding=ROUND_HALF_EVEN)):
         try:
             result = evaluate(root)
         except (ZeroDivisionError, InvalidOperation, OverflowError):

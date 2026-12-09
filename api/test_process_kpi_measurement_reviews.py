@@ -56,3 +56,10 @@ class MeasurementReviewTests(TestCase):
         self.source.save()
         self.assertEqual(review_status(user=self.viewer,project=self.project,
                          claim_id=self.claim.pk)["status"],"BLOCKED")
+
+    def test_numeric_substring_is_not_exact_measurement(self):
+        self.source.text_chunk = "Revenue 11250.25 GBP for 2026-10."
+        self.source.save()
+        self.claim = self._create(self.source)
+        with self.assertRaises(ValueError):
+            self._review()

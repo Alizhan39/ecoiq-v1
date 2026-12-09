@@ -19,6 +19,7 @@ from api.models import ProcessAnalysisRun, ProcessKPIMeasurementClaim
 from api.process_kpi_evidence_readiness import inspect_candidate_source
 from ecoiq_os.formula_registry import FORMULAS_BY_KEY, Observation
 from evidence_memory.models import EvidenceMemory
+from evidence_memory.services.retrieval_policy import is_record_accessible
 from gold_intelligence import access
 
 
@@ -108,13 +109,14 @@ def create_process_kpi_measurement_claim(*, user, project, run_id: int,
 
 
 def claims_for_process(*, user, project, run_id: int):
-    """Private queryset; the caller must still gate serialization/output."""
+    """Private materialized list; recheck each source at retrieval time."""
     if not access.can(user, project, access.READ):
         raise PermissionDenied("An active project read grant is required.")
     if type(run_id) is not int or run_id <= 0:
         raise ValueError("Invalid analysis id.")
     if not ProcessAnalysisRun.objects.filter(pk=run_id, project=project).exists():
         raise Http404
-    return ProcessKPIMeasurementClaim.objects.filter(
-        project=project, analysis_id=run_id,
-    ).order_by("-created_at", "-pk")
+    rows = ProcessKPIMeasurementClaim.objects.filter(
+        project=project, analysis_id=run_id, evidence__project=project,
+    ).select_related("evidence").order_by("-created_at", "-pk")
+    return [row for row in rows if is_record_accessible(row.evidence, project, user)]
