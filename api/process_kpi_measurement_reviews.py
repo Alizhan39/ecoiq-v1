@@ -1,5 +1,6 @@
 """Internal reviewer attestations. No automatic independent verification."""
 from hashlib import sha256
+import re
 from datetime import timedelta
 from decimal import Decimal
 from django.core.exceptions import PermissionDenied
@@ -73,9 +74,12 @@ def record_review(*, user, project, claim_id, outcome, qualification_reference,
             raise ValueError("Exact bounded source passage required")
         passage=claim.evidence.text_chunk[quote_start:quote_end]
         if (not isinstance(quoted_value,str) or len(quoted_value)>80
-                or quoted_value not in passage or quoted_unit!=claim.unit
-                or quoted_period!=claim.period or quoted_unit not in passage
-                or quoted_period not in passage):
+                or not quoted_value or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", quoted_value)
+                or not re.search(r"(?<![\w.,+\-])" + re.escape(quoted_value) + r"(?![\w.,+\-])", passage)
+                or quoted_unit!=claim.unit
+                or quoted_period!=claim.period
+                or not re.search(r"(?<!\w)" + re.escape(quoted_unit) + r"(?!\w)", passage)
+                or not re.search(r"(?<![\w-])" + re.escape(quoted_period) + r"(?![\w-])", passage)):
             raise ValueError("Exact value, unit and period passage required")
         from ecoiq_os.formula_registry import Observation
         obs=Observation(value=quoted_value,unit=quoted_unit,period=quoted_period,
