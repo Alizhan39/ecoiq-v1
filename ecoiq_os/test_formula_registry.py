@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import unittest
-from decimal import Decimal
+from decimal import Decimal, localcontext, ROUND_UP, ROUND_DOWN
 
 from ecoiq_os.foundation_catalog import INITIAL_KPI_KEYS
 from ecoiq_os.formula_designer import EXTRA_SITUATION_FORMULAS, suggest_offline_formula
@@ -24,6 +24,20 @@ def observations(spec, data: dict[str, str | None]):
 
 
 class FormulaRegistryTests(unittest.TestCase):
+    def test_decimal_context_is_independent_of_caller(self):
+        spec = FORMULAS_BY_KEY["water_intensity"]
+        values = observations(spec, {"water_withdrawal": "2", "produced_units": "3"})
+        with localcontext() as ctx:
+            ctx.prec = 5
+            ctx.rounding = ROUND_UP
+            first = calculate_formula(spec, values)
+        with localcontext() as ctx:
+            ctx.prec = 10
+            ctx.rounding = ROUND_DOWN
+            second = calculate_formula(spec, values)
+        self.assertEqual(first, second)
+        self.assertEqual(first["value_decimal"], "0.6666666666666666666666666667")
+
     def test_exact_20_priority_keys_have_explicit_contracts(self):
         self.assertEqual(len(PROVISIONAL_KPI_FORMULAS), 20)
         self.assertEqual(set(FORMULAS_BY_KEY), set(INITIAL_KPI_KEYS))
