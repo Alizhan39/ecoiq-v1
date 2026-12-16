@@ -12,6 +12,7 @@ maintenance surface for no truthfulness gain.
 """
 from django.urls import path
 from api.v2_formula_flow import project_formula_flow
+from api.v2_living_mizan import living_mizan
 from api.v2_process_formula_review import process_formula_review
 from ai_gateway.workflow_views import decision_flow_preview
 
@@ -23,6 +24,8 @@ from api import (
 app_name = 'api_v2'
 
 urlpatterns = [
+    # Staff-only contextual research preview; no publication or implementation.
+    path('living-mizan/', living_mizan, name='living_mizan'),
     path('projects/<slug:project_slug>/process-analyses/<int:run_id>/formula-review/',
          process_formula_review, name='process_formula_review'),
     path('projects/<slug:project_slug>/formulas/flow/', project_formula_flow,

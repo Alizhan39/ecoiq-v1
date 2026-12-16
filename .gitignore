@@ -311,3 +311,6 @@ docs/knowledge/vault/*
 # Browser verification output
 frontend/web/test-results/
 frontend/web/playwright-report/
+
+# Staff-only Living Mizan research footage; never commit to public assets.
+frontend/remotion/public/living-mizan-broll.mp4
