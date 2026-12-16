@@ -8,6 +8,7 @@ from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_protect
 
 from ecoiq_os.living_mizan import analyse, catalogue
+from ecoiq_os.living_mizan_video import build_video_plan
 from islamic_knowledge.contracts import SourceKind
 from islamic_knowledge.models import KnowledgePassage
 from islamic_knowledge.views import passage_json
@@ -44,9 +45,12 @@ def living_mizan(request):
         if int(request.META.get('CONTENT_LENGTH') or 0) > MAX_BODY or len(request.body) > MAX_BODY:
             return JsonResponse({'error': 'Request too large.'}, status=413)
         data = json.loads(request.body)
-        if not isinstance(data, dict) or set(data) - {'domain_code', 'demo', 'observations', 'situation', 'period'}:
+        if not isinstance(data, dict) or set(data) - {'domain_code', 'demo', 'observations', 'situation', 'period', 'video_formula'}:
             raise ValueError('Unknown preview request fields.')
+        video_formula = data.pop('video_formula', None)
         result = analyse(**data)
+        if video_formula is not None:
+            result['video_plan'] = build_video_plan(result, video_formula)
     except (KeyError, TypeError, ValueError, RecursionError, OverflowError):
         # Do not echo raw user data or identifiers back in validation errors.
         return JsonResponse({'error': 'Invalid preview input or unsupported domain.'}, status=400)

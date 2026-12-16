@@ -16,6 +16,7 @@ other asset (WhiteNoise) — no Node, no Remotion, no headless Chromium in prod.
 | `CountryTransitionBrief` | `country-transition-brief.mp4` | Country Transition Brief |
 | `CompanyEsgRiskBrief` | `company-esg-risk-brief.mp4` | Company ESG Risk Brief |
 | `KhalifaToursImpactExplainer` | `khalifa-tours-impact.mp4` | Khalifa Tours Impact Explainer |
+| `LivingMizanResearchBrief` | `living-mizan-research.mp4` | Staff-only research comparison (30 seconds, not approved for publication) |
 
 ## Install (once, locally)
 ```bash
@@ -56,3 +57,15 @@ python manage.py collectstatic --no-input
 ```
 Commit only the **optimized final video** in `static/video/` — never `node_modules/`
 or `out/` (both gitignored).
+
+## Living Mizan research videos (WAN + Remotion)
+
+Use the existing `/video-studio/` staff form or prepare synthetic props with
+`python -m ecoiq_os.living_mizan_video_cli plan 04 living_wage_coverage --props-only`
+from the repository root. The optional WAN 3.0 cloud / WAN 2.2 local GPU
+workflow produces generic B-roll only. The deterministic overlay uses the
+actual formula outputs supplied by EcoIQ. See
+[Living Mizan video architecture](../../docs/architecture/LIVING_MIZAN_VIDEO.md)
+for configuration, source status, explicit paid-action confirmation and local
+render commands. This is internal research only; never publish the output by
+copying it to `static/video/`.

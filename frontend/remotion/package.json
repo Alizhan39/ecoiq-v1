@@ -10,6 +10,7 @@
     "render:company": "remotion render src/index.ts CompanyEsgRiskBrief out/company-esg-risk-brief.mp4",
     "render:tours": "remotion render src/index.ts KhalifaToursImpactExplainer out/khalifa-tours-impact.mp4",
     "render:tours-webm": "remotion render src/index.ts KhalifaToursImpactExplainer out/khalifa-tours-impact.webm --codec=vp8",
+    "render:living-mizan": "remotion render src/index.ts LivingMizanResearchBrief out/living-mizan-research.mp4",
     "render:all": "npm run render:country && npm run render:company && npm run render:tours"
   },
   "dependencies": {

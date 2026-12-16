@@ -111,3 +111,13 @@ This preview requires no migrations, new packages, external API keys or LLMs.
 It does not replace the existing Mizan engine, assess justice in a real
 population, execute interventions, publish religious interpretation or claim
 that a formula is a Quranic law.
+
+## Follow-up: staff situation studio and research video plan
+
+The existing `/video-studio/` staff page now contains a formula comparison and
+Quranic research context form, synthetic and user-reported input modes, and
+JSON export for a 30-second offline research video. A WAN 3.0 cloud adapter
+(operator-confirmed billable request only), WAN 2.2 GPU command and Remotion
+composition are described in [Living Mizan video](LIVING_MIZAN_VIDEO.md).
+This is still a restricted research preview; browser, render and full Django
+verification are pending, not a complete platform migration.

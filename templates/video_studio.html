@@ -42,6 +42,27 @@ body{background:var(--vs-bg);color:var(--vs-text)}
 .vs-steps li::before{counter-increment:s;content:counter(s);flex-shrink:0;width:24px;height:24px;border-radius:50%;background:rgba(0,232,154,.1);border:1px solid rgba(0,232,154,.3);color:var(--vs-green);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'SF Mono',monospace}
 .vs-disabled{font-size:.72rem;color:var(--vs-muted);margin-top:.6rem}
 @media(max-width:640px){.vs-grid{grid-template-columns:1fr}}
+
+.lm-studio [hidden]{display:none!important}
+.lm-studio h3{font-size:1rem;color:var(--vs-text);margin:1.35rem 0 .55rem}
+.lm-studio form{display:grid;gap:.8rem;margin-top:1rem}
+.lm-studio label{display:block;font-size:.82rem;color:var(--vs-muted2);margin-bottom:.3rem}
+.lm-studio input,.lm-studio select,.lm-studio textarea{width:100%;min-height:44px;border:1px solid var(--vs-border2);border-radius:8px;background:var(--vs-bg);color:var(--vs-text);padding:.55rem .7rem;font:inherit;box-sizing:border-box}
+.lm-studio :focus-visible{outline:2px solid var(--vs-green);outline-offset:3px}
+.lm-studio button{min-height:44px;justify-self:start}
+.lm-studio button:disabled{opacity:.55;cursor:wait}
+.lm-fields,.lm-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.7rem}
+.lm-metrics>div,.lm-panel{background:var(--vs-bg);border:1px solid var(--vs-border2);border-radius:8px;padding:.9rem;overflow-wrap:anywhere;min-width:0}
+.lm-metrics span,.lm-metrics p,.lm-panel small{color:var(--vs-muted2);font-size:.8rem}
+.lm-metrics strong{display:block;color:var(--vs-text);font-size:1.65rem;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:.25rem 0}
+.lm-panel p,.lm-studio #lm-action{font-size:.86rem;line-height:1.55;color:var(--vs-text);margin:.45rem 0}
+.lm-panel a{color:var(--vs-blue);text-decoration:underline}
+.lm-studio #lm-verses{display:grid;gap:.6rem;margin-top:.65rem}
+.lm-expression{font-family:monospace;color:var(--vs-green);overflow-wrap:anywhere;font-size:.85rem;margin:.6rem 0}
+.lm-status,.lm-commands{font-size:.85rem;color:var(--vs-muted2);margin-top:1rem;line-height:1.5}
+.lm-commands summary{cursor:pointer;min-height:44px;padding:.7rem 0}
+.lm-commands pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.lm-studio #lm-provenance{overflow-wrap:anywhere;margin-top:.65rem}
 </style>
 {% endblock %}
 
@@ -60,6 +81,56 @@ body{background:var(--vs-bg);color:var(--vs-text)}
     ⚙ <strong>Build-time only.</strong> “Generate Video” does not render on the server (no Node/Remotion in
     production). It reveals the local Remotion command + the props you’d pass for a report-to-video render.
   </div>
+
+  <section class="vs-workflow lm-studio" id="living-mizan-studio" data-api="{% url 'api_v2:living_mizan' %}">
+    <h2>Living Mizan · Situation &amp; video research</h2>
+    <p class="vs-sub">Explore a life situation, compare formula inputs, read reviewed source passages where available, and prepare a research-only video brief. Nothing is sent to a video provider from this page.</p>
+    <form id="lm-form">
+      {% csrf_token %}
+      <label for="lm-situation">Situation (optional; English or Russian keyword suggestions)</label>
+      <textarea id="lm-situation" maxlength="1000" rows="2" placeholder="e.g. wages, water, public procurement"></textarea>
+      <div class="lm-fields">
+        <div><label for="lm-domain">Research domain</label><select id="lm-domain" required></select></div>
+        <div><label for="lm-formula">Formula</label><select id="lm-formula" required></select></div>
+      </div>
+      <label for="lm-mode">Data mode</label>
+      <select id="lm-mode"><option value="demo">Illustrative synthetic example</option><option value="reported">My reported data (not verified)</option></select>
+      <div id="lm-reported" hidden>
+        <div id="lm-variables" class="lm-fields"></div>
+        <div class="lm-fields">
+          <div><label for="lm-period">Reporting month (YYYY-MM)</label><input id="lm-period" type="month" /></div>
+          <div><label for="lm-source">Baseline source identifier</label><input id="lm-source" maxlength="120" /></div>
+          <div><label for="lm-alt-source">Alternative assumption identifier</label><input id="lm-alt-source" maxlength="120" /></div>
+        </div>
+      </div>
+      <button class="vs-btn vs-btn-gen" id="lm-run" type="submit" disabled>Analyse &amp; prepare video</button>
+    </form>
+    <p id="lm-status" role="status" aria-live="polite" class="lm-status">Loading formula catalogue…</p>
+    <div id="lm-result" hidden>
+      <div class="vs-note" id="lm-mode-result"></div>
+      <h3 id="lm-title"></h3>
+      <p class="lm-expression" id="lm-equation"></p>
+      <div class="lm-metrics">
+        <div><span>Baseline</span><strong id="lm-baseline"></strong><p id="lm-baseline-calc"></p></div>
+        <div><span>Proposed scenario</span><strong id="lm-alternative"></strong><p id="lm-alt-calc"></p></div>
+        <div><span>Conditional change</span><strong id="lm-delta"></strong><p id="lm-unit"></p></div>
+      </div>
+      <p id="lm-provenance" class="vs-sub"></p>
+      <h3>Contextual inquiry</h3><div class="lm-fields" id="lm-commentary"></div>
+      <h3>Quranic research references</h3><p class="vs-sub">Context and relevance require qualified scholarly review; a published passage is not a ruling.</p>
+      <div id="lm-verses"></div>
+      <h3>Islah · corrective alternative to investigate</h3><p id="lm-action"></p><p id="lm-limit" class="vs-sub"></p>
+      <h3>Video storyboard · 30 seconds</h3>
+      <ol id="lm-scenes" class="vs-steps"></ol>
+      <p class="vs-sub">WAN 3.0 cloud or WAN 2.2 local GPU produces only generic B-roll. EcoIQ and Remotion render exact calculations and research labels separately. No generated clip may serve as evidence.</p>
+      <button type="button" class="vs-btn vs-btn-gen" id="lm-export">Download Remotion props</button>
+      <details class="lm-commands"><summary>Operator commands (no automatic billing)</summary>
+        <p>WAN 3.0 · configure credentials locally and review pricing before submitting:</p><pre id="lm-cloud" class="vs-code"></pre>
+        <p>WAN 2.2 · local GPU command, run from the installed WAN repository:</p><pre id="lm-local" class="vs-code"></pre>
+        <p>Remotion · place the downloaded JSON at <code>frontend/remotion/out/living-mizan-props.json</code>, then from <code>frontend/remotion</code>:</p><pre class="vs-code">npm run render:living-mizan -- --props=out/living-mizan-props.json</pre>
+      </details>
+    </div>
+  </section>
 
   <div class="vs-grid">
     {% for t in templates %}
@@ -108,4 +179,5 @@ body{background:var(--vs-bg);color:var(--vs-text)}
     <div class="vs-disabled">No Node/Remotion runs in production. This surface only previews ready files and documents the offline steps.</div>
   </div>
 </div>
+<script defer src="{% static 'js/living-mizan-studio.js' %}"></script>
 {% endblock %}

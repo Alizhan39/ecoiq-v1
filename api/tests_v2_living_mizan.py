@@ -32,6 +32,18 @@ class LivingMizanAPITests(TestCase):
         self.assertEqual(self.post(domain_code='00').status_code, 400)
         self.assertEqual(self.post(domain_code='04', publication_permitted=True).status_code, 400)
 
+    def test_video_plan_is_research_only_and_never_executes_provider(self):
+        self.client.force_login(self.staff)
+        response = self.post(domain_code='04', demo=True, video_formula='living_wage_coverage')
+        self.assertEqual(response.status_code, 200)
+        plan = response.json()['video_plan']
+        self.assertFalse(plan['provider_called'])
+        self.assertFalse(plan['video_generated'])
+        self.assertFalse(plan['publication_permitted'])
+        self.assertEqual(plan['remotion_props']['baseline'], '60.0')
+        self.assertEqual(plan['remotion_props']['alternative'], '90.0')
+        self.assertEqual(self.post(domain_code='04', demo=True, video_formula='water_intensity').status_code, 400)
+
     def test_csrf_required_even_for_staff(self):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.staff)
