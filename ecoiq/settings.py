@@ -130,6 +130,8 @@ if not RUNNING_TESTS:
 
 # ── Applications ──────────────────────────────────────────────────────────────
 
+CONSTRUCTION_CONTROL_ENABLED = os.environ.get('CONSTRUCTION_CONTROL_ENABLED', '').lower() == 'true'
+
 INSTALLED_APPS = [
     'corsheaders',
     'django.contrib.admin',
@@ -152,6 +154,7 @@ INSTALLED_APPS = [
     'gcc_investors',
     'league',
     'api',
+    'construction_intelligence',
     # 'cms' removed — Wagtail CMS unregistered (tables orphaned in DB, harmless)
     'ingestion',
     'intelligence',
