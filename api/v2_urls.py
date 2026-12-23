@@ -11,6 +11,7 @@ score and have nothing to correct, so duplicating them would double the
 maintenance surface for no truthfulness gain.
 """
 from django.urls import path
+from construction_intelligence import views as construction_views
 from api.v2_formula_flow import project_formula_flow
 from api.v2_living_mizan import living_mizan
 from api.v2_process_formula_review import process_formula_review
@@ -24,6 +25,13 @@ from api import (
 app_name = 'api_v2'
 
 urlpatterns = [
+    # Opt-in internal reported construction control snapshots; no execution or public score.
+    path('projects/<slug:project_slug>/construction/snapshots/', construction_views.snapshots,
+         name='construction_snapshots'),
+    path('projects/<slug:project_slug>/construction/snapshots/<int:snapshot_id>/', construction_views.snapshot_detail,
+         name='construction_snapshot_detail'),
+    path('projects/<slug:project_slug>/construction/snapshots/<int:snapshot_id>/reviews/', construction_views.snapshot_review,
+         name='construction_snapshot_review'),
     # Staff-only contextual research preview; no publication or implementation.
     path('living-mizan/', living_mizan, name='living_mizan'),
     path('projects/<slug:project_slug>/process-analyses/<int:run_id>/formula-review/',
