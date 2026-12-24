@@ -3,6 +3,7 @@ import { getPlatformStats } from '@/api/platform';
 import { useApi } from '@/hooks/useApi';
 import { ErrorState, Loading } from '@/components/States';
 import { counterDisplay } from '@/types/platform';
+import { LivingEarth } from '@/features/home/LivingEarth';
 import { Capabilities } from '@/features/home/Capabilities';
 import { HowItWorks } from '@/features/home/HowItWorks';
 import { Verticals } from '@/features/home/Verticals';
@@ -35,23 +36,7 @@ export default function Home() {
 
   return (
     <div className="home">
-      <section className="prose hero">
-        <h1>Make better decisions with evidence you can inspect.</h1>
-        <p>
-          EcoIQ assesses organisations, investments and projects — and shows
-          you exactly how much evidence sits behind every answer, and how good
-          that evidence is.
-        </p>
-        <p className="hero__direction">
-          The longer aim is to make every system on Earth work better. Today
-          the platform does the part below.
-        </p>
-        <p>
-          <Link className="cta" to="/intelligence">
-            Explore Intelligence
-          </Link>
-        </p>
-      </section>
+      <LivingEarth />
 
       <Capabilities />
 
