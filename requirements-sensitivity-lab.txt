@@ -2,4 +2,4 @@
 numpy>=1.24,<2
 scipy>=1.10,<1.16
 networkx>=3.2,<4
-SALib==1.4.8
+SALib==1.6.0
