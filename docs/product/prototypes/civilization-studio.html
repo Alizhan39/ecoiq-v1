@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoIQ · Civilization Studio — prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1217;--panel:#101d24;--line:#2b4249;--ink:#e3f0ed;--muted:#9bafaf;--accent:#96e1c1;--gold:#f2c68b;--danger:#e2a38d;font:15px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button,select{color:inherit;background:#14252d;border:1px solid var(--line);border-radius:7px;padding:9px 12px}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#243b3e;border-color:var(--accent);color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}header{padding:20px 4%;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}header b{font-size:23px;letter-spacing:-1px;color:var(--accent)}header span{color:var(--muted);font-size:13px}header .case{margin-left:auto;text-align:right}main{max-width:1600px;margin:auto;padding:26px 4%}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}h1{font-size:clamp(26px,3.3vw,42px);line-height:1.12;margin:0 0 9px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}.muted,small{color:var(--muted)}p{margin:0 0 12px}.workspace{display:grid;grid-template-columns:240px minmax(0,1fr) 290px;gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.lens{display:block;width:100%;text-align:left;margin-bottom:7px}.lens:last-child{margin-bottom:0}.stage{padding:0;overflow:hidden}.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 20px;border-bottom:1px solid var(--line)}.stage-top h2{margin:0}.scene{height:420px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 46%,#183c39 0,#0c1c23 48%,#0a141b 80%)}canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.node{position:absolute;z-index:2;background:#101d26e8;border-color:#536b6a;box-shadow:0 3px 18px #0005;max-width:42%;font-size:13px;text-align:center;transform:translate(-50%,-50%)}.node:nth-of-type(1){left:50%;top:13%}.node:nth-of-type(2){left:21%;top:39%}.node:nth-of-type(3){left:79%;top:39%}.node:nth-of-type(4){left:25%;top:79%}.node:nth-of-type(5){left:75%;top:79%}.node[aria-pressed=true]{box-shadow:0 0 0 2px #96e1c140,0 0 25px #96e1c130}.scene-caption{position:absolute;left:13px;bottom:10px;color:#adc2c1;font-size:11px}.stage-bottom{padding:17px 20px;border-top:1px solid var(--line)}.stage-bottom label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:7px}.stage-bottom input{width:100%;accent-color:var(--accent)}.timeline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.scenarios button{font-size:13px}.inspector .status{color:var(--gold);font-size:13px;margin-bottom:15px}.evidence{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}.evidence span{display:block;color:var(--muted);font-size:12px}.evidence strong{display:block;font-size:14px;margin:4px 0 8px}.outputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{padding:12px;border:1px solid var(--line);border-radius:8px}.option p{font-size:13px}.option strong{display:block;color:var(--accent);font-weight:500}.story{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.frame{min-height:124px;border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(155deg,#14242b,#14242b 15px,#182b32 16px,#14242b 17px);font-size:12px}.frame b{font-size:13px}.frame span{color:var(--gold)}footer{padding:20px 4%;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}@media(max-width:1100px){.workspace{grid-template-columns:190px minmax(0,1fr)}.inspector{grid-column:1/-1}.scene{height:390px}}@media(max-width:710px){header{flex-wrap:wrap;gap:5px}header .case{margin-left:0;flex-basis:100%;text-align:left}.intro{align-items:flex-start;flex-direction:column}.workspace,.outputs{grid-template-columns:1fr}.inspector{grid-column:auto}.scene{height:360px}.scenarios{grid-template-columns:1fr}.node{font-size:11px;padding:7px}.story{grid-template-columns:1fr}.frame{min-height:65px}.comparison{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>EcoIQ</b><span>Civilization Studio</span><span class="case">Concept prototype · Kazakhstan water research</span></header>
+<main>
+<div class="intro"><div><h1>How can Kazakhstan secure its water future?</h1><p class="muted">Explore the system, its evidence, possible changes and their consequences.</p></div><small>Demonstration only — no validated forecasts</small></div>
+<div class="workspace">
+<aside class="panel" aria-label="Research lenses"><h2>Research lenses</h2>
+<button class="lens" data-lens="system" aria-pressed="true">System atlas</button>
+<button class="lens" data-lens="ethics" aria-pressed="false">Quran &amp; Sunnah</button>
+<button class="lens" data-lens="formula" aria-pressed="false">Formula laboratory</button>
+<button class="lens" data-lens="skills" aria-pressed="false">Future professions</button>
+<button class="lens" data-lens="film" aria-pressed="false">Scenario cinema</button>
+</aside>
+<section class="panel stage" aria-label="System canvas">
+<div class="stage-top"><h2 id="lens-title">System atlas</h2><small id="scene-mode">Schematic · baseline</small></div>
+<div class="scene"><canvas id="atlas" aria-hidden="true"></canvas>
+<button class="node" data-node="0" aria-pressed="true">Water supply</button>
+<button class="node" data-node="1" aria-pressed="false">Agriculture</button>
+<button class="node" data-node="2" aria-pressed="false">Households</button>
+<button class="node" data-node="3" aria-pressed="false">Infrastructure</button>
+<button class="node" data-node="4" aria-pressed="false">Ecosystem</button>
+<span class="scene-caption">Conceptual system diagram · not a geographical map</span></div>
+<div class="stage-bottom"><label for="year">Time horizon <output id="year-label">2050</output></label><input id="year" type="range" min="1990" max="2100" step="5" value="2050"><div class="timeline"><span>1990 · past</span><span>2025 · reference</span><span>2100 · future</span></div>
+<div class="scenarios" aria-label="Scenario"><button data-scenario="baseline" aria-pressed="true">Baseline</button><button data-scenario="repair" aria-pressed="false">Islah intervention</button><button data-scenario="stress" aria-pressed="false">Stress case</button></div></div>
+</section>
+<aside class="panel inspector" aria-live="polite"><h2 id="node-title">Water supply</h2><div class="status" id="node-status">Evidence not loaded</div><p id="node-description">Identify basin inflows, withdrawals, storage and seasonal variability.</p><div class="evidence"><span>Evidence &amp; source trail</span><strong id="node-source">Basin observations required</strong><span>Measurement</span><strong>Unknown — not assessed</strong><span>Review</span><strong>Not yet reviewed</strong></div><div class="evidence"><span>Selected time / scenario</span><strong id="node-context">2050 / Baseline</strong></div></aside>
+</div>
+<div class="outputs">
+<section class="panel"><h2>Scenario comparison</h2><div class="comparison"><div class="option"><h3>Baseline</h3><p>Continue existing practices as a reference.</p><strong>Result: not calculated</strong></div><div class="option"><h3 id="alt-title">Islah intervention</h3><p id="alt-description">Investigate leak reduction and efficient irrigation.</p><strong>Result: not calculated</strong></div></div><p class="muted" style="margin-top:12px;font-size:13px">Compare eligible scenarios only after a reviewed simulation.</p></section>
+<section class="panel"><h2>Evidence-to-video storyboard</h2><div class="story"><div class="frame"><b>Past</b><span>Archive required</span></div><div class="frame"><b>Reference state</b><span>Measured data required</span></div><div class="frame"><b id="film-year">2050 · future</b><span>Simulation required</span></div></div></section>
+</div>
+</main><footer>EcoIQ prototype · all controls operate on illustrative research questions only. No inference, religious ruling, simulation, personal assessment or video generation runs here.</footer>
+<script>
+'use strict';
+const lenses={
+ system:{title:'System atlas',nodes:['Water supply','Agriculture','Households','Infrastructure','Ecosystem'],details:['Identify basin inflows, withdrawals, storage and seasonal variability.','Measure agricultural withdrawals, yield and irrigation efficiency.','Assess access, affordability and service reliability without profiling individuals.','Trace network loss, maintenance and investment requirements.','Assess environmental flows, biodiversity and downstream effects.'],sources:['Basin observations required','Agricultural data required','Aggregated survey data required','Utility records required','Ecological observations required']},
+ ethics:{title:'Quran & Sunnah',nodes:['Mizan','Amanah','La Darar','Adl','Islah'],details:['Review the principle of balance; translate it into questions, not divine equations.','Identify entrusted resources, responsibilities and future interests.','Identify non-compensable risks and review their thresholds.','Examine who receives water, pays and bears risk.','Investigate which change might repair a documented imbalance.'],sources:['Quran 55:7–9 · reviewer locator','Quran 4:58 · reviewer locator','Nawawi 32 · reviewer locator','Quran 4:135 · reviewer locator','Quran 11:88 · reviewer locator']},
+ formula:{title:'Formula laboratory',nodes:['Hypothesis','Variables','Falsification','Validation','Registry'],details:['Propose a testable relationship between measured water system outcomes.','Specify units, bounds, inputs and missing values.','Seek counterexamples and competing causal mechanisms.','Compare held-out errors and uncertainty against a baseline.','Keep expression, version, data digest and review status together.'],sources:['Research question required','Dataset required','Counterevidence required','Benchmark required','Independent review required']},
+ skills:{title:'Future professions',nodes:['Skills gap','Mizan architect','Water engineer','Amanah analyst','Learning route'],details:['Identify demand from sector data, employers and education records.','Proposed role: system trade-offs, measurement and stakeholder consultation.','Proposed role: evidence-based water efficiency and resilience.','Proposed role: long-term uncertainty, impact and responsibility.','Translate validated skills into a proposed curriculum and assessments.'],sources:['Labour market data required','Employer validation required','Sector validation required','Expert validation required','Academic partner required']},
+ film:{title:'Scenario cinema',nodes:['Historical archive','Current state','Baseline','Islah scenario','Review'],details:['Find attributable, rights-cleared historical evidence.','Render available observations without filling gaps.','Show a reference simulation only when computed.','Render the alternative using the same geography, scale and horizon.','Verify source labels, uncertainty, rights and numerical consistency.'],sources:['Archive required','Observation required','Simulation required','Simulation required','Editorial review required']}
+};
+const scenarios={baseline:'Baseline',repair:'Islah intervention',stress:'Stress case'};
+const state={lens:'system',node:0,scenario:'baseline',year:2050};
+const $=id=>document.getElementById(id);
+function setPressed(selector,key,value){document.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===String(value))));}
+function render(){
+ const lens=lenses[state.lens];
+ $('lens-title').textContent=lens.title; $('scene-mode').textContent='Schematic · '+scenarios[state.scenario].toLowerCase();
+ document.querySelectorAll('[data-node]').forEach((el,i)=>el.textContent=lens.nodes[i]);
+ $('node-title').textContent=lens.nodes[state.node];$('node-description').textContent=lens.details[state.node];$('node-source').textContent=lens.sources[state.node];
+ $('node-status').textContent=state.lens==='ethics'?'Reference only · scholarly review pending':'Evidence not loaded';
+ $('year-label').textContent=state.year;$('node-context').textContent=state.year+' / '+scenarios[state.scenario];
+ $('film-year').textContent=state.year+(state.year<2025?' · historical target':state.year===2025?' · reference':' · future scenario');
+ $('alt-title').textContent=state.scenario==='stress'?'Stress case':'Islah intervention';
+ $('alt-description').textContent=state.scenario==='stress'?'Investigate adverse drought and supply disruption.':'Investigate leak reduction and efficient irrigation.';
+ setPressed('[data-lens]','lens',state.lens);setPressed('[data-node]','node',state.node);setPressed('[data-scenario]','scenario',state.scenario);
+ draw();
+}
+document.querySelectorAll('[data-lens]').forEach(el=>el.addEventListener('click',()=>{state.lens=el.dataset.lens;state.node=0;render();}));
+document.querySelectorAll('[data-node]').forEach(el=>el.addEventListener('click',()=>{state.node=Number(el.dataset.node);render();}));
+document.querySelectorAll('[data-scenario]').forEach(el=>el.addEventListener('click',()=>{state.scenario=el.dataset.scenario;render();}));
+$('year').addEventListener('input',e=>{state.year=Number(e.target.value);render();});
+function draw(){
+ const canvas=$('atlas'),r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ if(!r.width||!r.height)return;
+ canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+ const c=canvas.getContext('2d');if(!c)return;c.scale(dpr,dpr);
+ const x=r.width/2,y=r.height*.48,s=Math.min(r.width,r.height)*.27;
+ const color=state.scenario==='repair'?'#96e1c1':state.scenario==='stress'?'#e2a38d':'#80bac4';
+ c.strokeStyle='#35555b';c.lineWidth=1;
+ for(let i=1;i<=3;i++){c.beginPath();c.ellipse(x,y,s*(1+i*.35),s*(.60+i*.19),-.23,0,Math.PI*2);c.stroke();}
+ const grad=c.createRadialGradient(x-s*.3,y-s*.4,s*.08,x,y,s);grad.addColorStop(0,'#325b59');grad.addColorStop(.65,'#183632');grad.addColorStop(1,'#0c2228');
+ c.beginPath();c.arc(x,y,s,0,Math.PI*2);c.fillStyle=grad;c.fill();c.strokeStyle=color;c.stroke();
+ c.save();c.beginPath();c.arc(x,y,s,0,Math.PI*2);c.clip();c.strokeStyle='#72999766';
+ for(let k=-2;k<=2;k++){const z=k/3;c.beginPath();c.ellipse(x,y+s*z,s*Math.sqrt(1-z*z),s*.14,0,0,Math.PI*2);c.stroke();}
+ for(let k=1;k<=4;k++){c.beginPath();c.ellipse(x,y,s*k/5,s,0,0,Math.PI*2);c.stroke();}
+ c.restore();
+ const loc=[[.5,.13],[.21,.39],[.79,.39],[.25,.79],[.75,.79]];
+ loc.forEach(([u,v],i)=>{c.strokeStyle=i===state.node?color:'#527778';c.lineWidth=i===state.node?2:1;c.setLineDash(i===state.node?[]:[3,5]);c.beginPath();c.moveTo(x,y);c.lineTo(r.width*u,r.height*v);c.stroke();});c.setLineDash([]);
+ c.fillStyle='#e3f0ed';c.textAlign='center';c.font='600 13px system-ui';c.fillText(state.lens==='system'?'WATER SYSTEM':lenses[state.lens].title.toUpperCase(),x,y+4);
+}
+window.addEventListener('resize',draw);render();
+</script>
+</body>
+</html>
