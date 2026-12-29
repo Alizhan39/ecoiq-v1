@@ -239,3 +239,11 @@ documentation change.
 - [PySR](https://github.com/astroautomata/PySR)
 - [NVIDIA model catalog](https://build.nvidia.com/models)
 - [Alibaba Model Studio video API](https://help.aliyun.com/en/model-studio/wan3-video-generation-api-reference)
+
+## Interface concept
+
+[Civilization Studio experience design](../product/CIVILIZATION_STUDIO_UX.md)
+provides an original case-centred, time-aware research interface. The standalone
+[interaction prototype](../product/prototypes/civilization-studio.html) uses
+schematic data and has no production API integration. Build it incrementally
+against the existing React SPA and evidence/approval contracts.
