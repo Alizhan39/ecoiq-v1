@@ -242,3 +242,11 @@ The next reviewable increments are:
    are covered.
 
 The architecture should remain one OS throughout those increments.
+
+## Proposed civilisation intelligence research programme
+
+See [Civilization Intelligence Roadmap](CIVILIZATION_INTELLIGENCE_ROADMAP.md)
+for the proposed Quran- and Sunnah-inspired research expansion, formula discovery,
+human capability, scenario simulation and evidence-to-video workflows. This is
+an unimplemented roadmap that extends the existing lifecycle; it does not alter
+the OS kernel, readiness registry or existing evidence gates.
