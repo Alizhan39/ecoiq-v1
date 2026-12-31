@@ -40,7 +40,11 @@ def civilization_studio(request):
             content_type="text/plain; charset=utf-8", status=403,
         )
     else:
-        html = render_html(run_demo())
+        # Local import avoids a cycle: the graph endpoint shares our staff gate.
+        from api.v2_civilization_graph import research_graph
+
+        report = run_demo()
+        html = render_html(report, research_graph(report))
         # Only the known renderer's executable script is allowed. Embedded
         # JSON is inert and escaped by render_html. No network or framing.
         script = html.rsplit("<script>", 1)[1].split("</script>", 1)[0]
