@@ -15,6 +15,7 @@ from construction_intelligence import views as construction_views
 from api.v2_formula_flow import project_formula_flow
 from api.v2_living_mizan import living_mizan
 from api.v2_civilization import civilization_demo
+from api.v2_hikmah import hikmah_lab
 from api.v2_process_formula_review import process_formula_review
 from ai_gateway.workflow_views import decision_flow_preview
 
@@ -35,6 +36,7 @@ urlpatterns = [
          name='construction_snapshot_review'),
     # Staff-only, fixed synthetic Civilization Studio report; no execution or publication.
     path('civilization/demo/', civilization_demo, name='civilization_demo'),
+    path('civilization/hikmah/', hikmah_lab, name='hikmah_lab'),
     # Staff-only contextual research preview; no publication or implementation.
     path('living-mizan/', living_mizan, name='living_mizan'),
     path('projects/<slug:project_slug>/process-analyses/<int:run_id>/formula-review/',
