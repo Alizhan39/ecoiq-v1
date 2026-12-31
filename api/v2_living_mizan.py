@@ -1,7 +1,6 @@
 """Staff-only research preview; no public score, source approval, or writes."""
 import json
 
-from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -9,8 +8,7 @@ from django.views.decorators.csrf import csrf_protect
 
 from ecoiq_os.living_mizan import analyse, catalogue
 from ecoiq_os.living_mizan_video import build_video_plan
-from islamic_knowledge.contracts import SourceKind
-from islamic_knowledge.models import KnowledgePassage
+from islamic_knowledge.reference_lookup import published_quran_rows
 from islamic_knowledge.views import passage_json
 
 MAX_BODY = 32000
@@ -19,15 +17,12 @@ MAX_PASSAGES_PER_REFERENCE = 12
 
 def _published_passages(lead):
     """Use only currently published rights-bearing source records in range."""
-    rows = KnowledgePassage.published().filter(
-        kind__in=(SourceKind.QURAN.value, SourceKind.TRANSLATION.value, SourceKind.TAFSIR.value),
-        surah=lead['surah'], ayah_start__gte=lead['ayah_start'], ayah_start__lte=lead['ayah_end'],
-    ).filter(Q(ayah_end__isnull=True) | Q(ayah_end__lte=lead['ayah_end'])).defer('embedding')
-    candidates = list(rows[:MAX_PASSAGES_PER_REFERENCE + 1])
-    valid = [passage_json(row) for row in candidates[:MAX_PASSAGES_PER_REFERENCE]
-             if row.source_digest() == row.digest]
+    rows, truncated = published_quran_rows(
+        lead['surah'], lead['ayah_start'], lead['ayah_end'], MAX_PASSAGES_PER_REFERENCE,
+    )
+    valid = [passage_json(row) for row in rows]
     return {**lead, 'passages': valid, 'source_status': 'EDITORIALLY_REVIEWED_PASSAGES' if valid else 'NO_PUBLISHED_PASSAGE',
-            'passages_truncated': len(candidates) > MAX_PASSAGES_PER_REFERENCE,
+            'passages_truncated': truncated,
             'contextual_interpretation_approved': False}
 
 
