@@ -38,6 +38,11 @@ def _lookup(report):
     return result
 
 
+def research_graph(report):
+    """Shared live graph projection for JSON and the protected Studio."""
+    return build_graph(report, _lookup(report))
+
+
 @never_cache
 @vary_on_cookie
 @require_GET
@@ -45,4 +50,4 @@ def civilization_graph(request):
     if not _can_review(request.user):
         return JsonResponse({"error": "Staff review permission required."}, status=403)
     report = run_demo()
-    return JsonResponse(build_graph(report, _lookup(report)), json_dumps_params={"allow_nan": False})
+    return JsonResponse(research_graph(report), json_dumps_params={"allow_nan": False})
