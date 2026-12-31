@@ -8,8 +8,11 @@ from . import spa
 from . import process_workspace
 from . import ai_review
 from . import formula_studio
+from api.v2_civilization import civilization_studio
 
 urlpatterns = [
+    # Private research Studio; the API retains the identical staff gate.
+    path('civilization-studio/', civilization_studio, name='civilization_studio'),
     path('business-os/formulas/<slug:project_slug>/', formula_studio.formula_studio, name='formula_studio'),
     path('business-os/formulas/<slug:project_slug>/flow/', formula_studio.formula_flow_shell,
          name='formula_flow_shell'),
