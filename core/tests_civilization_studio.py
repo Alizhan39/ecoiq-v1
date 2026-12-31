@@ -10,6 +10,7 @@ from django.urls import reverse
 
 from ecoiq_os.civilization_demo import run_demo
 from ecoiq_os.test_civilization_demo import EmbeddedReportParser
+from ecoiq_os.test_civilization_graph_report import embedded
 
 
 class CivilizationStudioTests(TestCase):
@@ -47,6 +48,9 @@ class CivilizationStudioTests(TestCase):
         self.assertEqual(report, self.client.get(reverse("api_v2:civilization_demo")).json())
         self.assertFalse(report["publication_allowed"])
         self.assertFalse(report["video_generated"])
+        graph = embedded(response.content.decode(), 'graph-data')
+        self.assertEqual(graph, self.client.get(reverse('api_v2:civilization_graph')).json())
+        self.assertFalse(graph['interpretation_approved'])
 
     def test_script_is_hash_allowed_without_network_access(self):
         self.client.force_login(self.staff)
@@ -58,6 +62,7 @@ class CivilizationStudioTests(TestCase):
         self.assertIn("default-src 'none'", policy)
         self.assertIn("frame-ancestors 'none'", policy)
         self.assertNotIn("script-src 'unsafe-inline'", policy)
+        self.assertNotIn("connect-src", policy)
 
     @patch("api.v2_civilization.run_demo")
     def test_mutating_methods_rejected_without_computation(self, run):
